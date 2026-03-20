@@ -1,0 +1,97 @@
+<div class="reach-sidebar" role="complementary" aria-label="ReachAI Sidebar">
+  <!-- Toast notification -->
+  <div class="reach-toast" style="display:none" role="alert"></div>
+
+  <!-- Onboarding (first run) -->
+  <div class="reach-onboarding" style="display:none">
+    <div class="reach-onboarding-icon">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="10" fill="#0a66c2"/>
+        <text x="50%" y="54%" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="22" font-weight="700" font-family="system-ui">R</text>
+      </svg>
+    </div>
+    <div class="reach-onboarding-title">Welcome to ReachAI</div>
+    <div class="reach-onboarding-text">
+      Generate personalized outreach messages for any LinkedIn profile in seconds.
+    </div>
+    <div class="reach-onboarding-steps">
+      <div class="reach-onboarding-step">
+        <span class="reach-step-num">1</span>
+        <span>Click the ReachAI icon &amp; add your OpenAI API key</span>
+      </div>
+      <div class="reach-onboarding-step">
+        <span class="reach-step-num">2</span>
+        <span>Visit any LinkedIn profile</span>
+      </div>
+      <div class="reach-onboarding-step">
+        <span class="reach-step-num">3</span>
+        <span>Copy the AI-generated message &amp; send</span>
+      </div>
+    </div>
+    <button class="reach-onboarding-dismiss reach-btn-primary">Got it — Let's go</button>
+  </div>
+
+  <!-- Main content (hidden during onboarding) -->
+  <div class="reach-main">
+    <div class="reach-header">
+      <div class="reach-logo-row">
+        <span class="reach-logo">Reach<span class="reach-logo-ai">AI</span></span>
+        <span class="reach-pro-badge" style="display:none">PRO</span>
+        <button class="reach-close-btn" title="Close sidebar" aria-label="Close sidebar">&times;</button>
+      </div>
+    </div>
+
+    <div class="reach-profile-pill">
+      <div class="reach-pill-avatar">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="8" r="4" fill="#666"/>
+          <ellipse cx="10" cy="18" rx="7" ry="5" fill="#666"/>
+        </svg>
+      </div>
+      <div class="reach-pill-info">
+        <div class="reach-pill-name">Loading&hellip;</div>
+        <div class="reach-pill-headline"></div>
+      </div>
+    </div>
+
+    <div class="reach-section-label">Tone</div>
+    <div class="reach-tone-group">
+      <button class="reach-tone-btn" data-tone="casual">Casual</button>
+      <button class="reach-tone-btn reach-tone-active" data-tone="professional">Professional</button>
+      <button class="reach-tone-btn" data-tone="witty">Witty</button>
+    </div>
+
+    <div class="reach-section-label">Message</div>
+    <div class="reach-message-box">
+      <div class="reach-loader" style="display:none">
+        <span class="reach-dot"></span>
+        <span class="reach-dot"></span>
+        <span class="reach-dot"></span>
+      </div>
+      <div class="reach-message-text">Click a tone or wait for auto-generation&hellip;</div>
+      <div class="reach-error" style="display:none"></div>
+    </div>
+    <div class="reach-char-count">0/280</div>
+
+    <div class="reach-actions">
+      <button class="reach-regen-btn reach-btn-secondary">&#8635; Regenerate</button>
+    </div>
+    <div class="reach-actions">
+      <button class="reach-copy-btn reach-btn-primary">Copy</button>
+      <button class="reach-save-btn reach-btn-primary">Save</button>
+      <button class="reach-insert-btn reach-btn-primary">Insert</button>
+    </div>
+
+    <div class="reach-manual-input" style="display:none">
+      <div class="reach-section-label">Manual Context</div>
+      <textarea class="reach-manual-textarea" rows="3" placeholder="Paste profile details or context here&hellip;"></textarea>
+      <button class="reach-manual-apply reach-btn-secondary">Use This Context</button>
+    </div>
+
+    <div class="reach-footer">
+      <span class="reach-footer-usage"></span>
+      <a href="https://reachai.lemonsqueezy.com" target="_blank" rel="noopener noreferrer" class="reach-upgrade-link">Upgrade to Pro</a>
+    </div>
+    <div class="reach-copyright">&copy; 2026 Aruankumar Tavva</div>
+  </div>
+</div>

@@ -1,0 +1,325 @@
+/* ReachAI Popup — Copyright (c) 2026 Aruankumar Tavva. All rights reserved. */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 340px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  color: #1d1d1f;
+  background: #fff;
+}
+
+.reach-popup {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Header */
+.reach-popup-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.reach-popup-logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0a66c2;
+  letter-spacing: -0.3px;
+}
+
+.reach-popup-version {
+  font-size: 10px;
+  color: #999;
+}
+
+/* Sections */
+.reach-popup-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reach-popup-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #888;
+}
+
+.reach-popup-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1.5px solid #d0d5dd;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: inherit;
+  transition: border-color 0.15s;
+}
+
+.reach-popup-input:focus {
+  outline: none;
+  border-color: #0a66c2;
+  box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.12);
+}
+
+.reach-popup-key-row {
+  display: flex;
+  gap: 4px;
+}
+
+.reach-popup-key-row .reach-popup-input {
+  flex: 1;
+}
+
+.reach-popup-icon-btn {
+  width: 36px;
+  border: 1.5px solid #d0d5dd;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reach-popup-icon-btn:hover {
+  border-color: #0a66c2;
+}
+
+/* Buttons */
+.reach-popup-btn-primary {
+  padding: 8px 0;
+  border: none;
+  border-radius: 6px;
+  background: #0a66c2;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.reach-popup-btn-primary:hover {
+  background: #004182;
+}
+
+.reach-popup-btn-secondary {
+  padding: 8px 0;
+  border: 1.5px solid #d0d5dd;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #444;
+  transition: all 0.15s;
+}
+
+.reach-popup-btn-secondary:hover {
+  border-color: #0a66c2;
+  color: #0a66c2;
+}
+
+/* Tone Row */
+.reach-popup-tone-row {
+  display: flex;
+  gap: 6px;
+}
+
+.reach-popup-tone {
+  flex: 1;
+  padding: 6px 0;
+  border: 1.5px solid #d0d5dd;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #444;
+  transition: all 0.15s;
+}
+
+.reach-popup-tone:hover {
+  border-color: #0a66c2;
+  color: #0a66c2;
+}
+
+.reach-popup-tone.reach-popup-tone-active {
+  background: #0a66c2;
+  color: #fff;
+  border-color: #0a66c2;
+}
+
+/* Usage */
+.reach-popup-usage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reach-popup-usage-bar {
+  flex: 1;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.reach-popup-usage-fill {
+  height: 100%;
+  background: #0a66c2;
+  border-radius: 3px;
+  transition: width 0.3s;
+  width: 0%;
+}
+
+.reach-popup-usage-text {
+  font-size: 11px;
+  color: #666;
+  white-space: nowrap;
+}
+
+.reach-popup-plan {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: #e5e7eb;
+  color: #555;
+}
+
+.reach-popup-plan.reach-plan-pro {
+  background: linear-gradient(135deg, #f5a623, #f7c948);
+  color: #fff;
+}
+
+/* Status messages */
+.reach-popup-status {
+  font-size: 11px;
+  min-height: 16px;
+}
+
+.reach-popup-status.reach-status-ok {
+  color: #16a34a;
+}
+
+.reach-popup-status.reach-status-err {
+  color: #d93025;
+}
+
+/* Saved Messages List */
+.reach-popup-saved-list {
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reach-popup-saved-list::-webkit-scrollbar {
+  width: 3px;
+}
+
+.reach-popup-saved-list::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.reach-popup-empty {
+  font-size: 11px;
+  color: #999;
+  text-align: center;
+  padding: 8px;
+}
+
+.reach-popup-saved-item {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reach-popup-saved-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reach-popup-saved-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: #333;
+}
+
+.reach-popup-saved-date {
+  font-size: 9px;
+  color: #aaa;
+}
+
+.reach-popup-saved-text {
+  font-size: 11px;
+  color: #555;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reach-popup-saved-copy {
+  align-self: flex-end;
+  padding: 3px 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 10px;
+  cursor: pointer;
+  color: #444;
+}
+
+.reach-popup-saved-copy:hover {
+  border-color: #0a66c2;
+  color: #0a66c2;
+}
+
+/* Footer */
+.reach-popup-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+
+.reach-popup-footer a {
+  font-size: 11px;
+  color: #0a66c2;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.reach-popup-footer a:hover {
+  text-decoration: underline;
+}
+
+.reach-popup-copyright {
+  text-align: center;
+  font-size: 9px;
+  color: #bbb;
+  padding-top: 6px;
+}

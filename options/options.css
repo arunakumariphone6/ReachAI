@@ -1,0 +1,164 @@
+/* ReachAI Options — Copyright (c) 2026 Aruankumar Tavva. All rights reserved. */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  color: #1d1d1f;
+  background: #f4f6f9;
+  padding: 40px 20px;
+}
+
+.reach-options {
+  max-width: 580px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reach-options-header {
+  margin-bottom: 8px;
+}
+
+.reach-options-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0a66c2;
+  letter-spacing: -0.3px;
+}
+
+.reach-options-subtitle {
+  font-size: 13px;
+  color: #888;
+}
+
+.reach-options-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reach-options-card h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #222;
+}
+
+.reach-options-desc {
+  font-size: 12px;
+  color: #777;
+  line-height: 1.5;
+}
+
+.reach-options-desc code {
+  background: #f0f1f3;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+textarea,
+input[type='text'] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #d0d5dd;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  transition: border-color 0.15s;
+  resize: vertical;
+}
+
+textarea:focus,
+input[type='text']:focus {
+  outline: none;
+  border-color: #0a66c2;
+  box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.12);
+}
+
+.reach-options-btn-primary {
+  align-self: flex-start;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #0a66c2;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.reach-options-btn-primary:hover {
+  background: #004182;
+}
+
+.reach-options-btn-secondary {
+  align-self: flex-start;
+  padding: 8px 20px;
+  border: 1.5px solid #d0d5dd;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #444;
+  transition: all 0.15s;
+}
+
+.reach-options-btn-secondary:hover {
+  border-color: #0a66c2;
+  color: #0a66c2;
+}
+
+.reach-options-btn-danger {
+  align-self: flex-start;
+  padding: 8px 20px;
+  border: 1.5px solid #fca5a5;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #d93025;
+  transition: all 0.15s;
+}
+
+.reach-options-btn-danger:hover {
+  background: #fef2f2;
+  border-color: #d93025;
+}
+
+.reach-options-danger {
+  border: 1.5px solid #fca5a5;
+}
+
+.reach-options-status {
+  font-size: 12px;
+  min-height: 16px;
+}
+
+.reach-options-status.reach-status-ok {
+  color: #16a34a;
+}
+
+.reach-options-status.reach-status-err {
+  color: #d93025;
+}
+
+.reach-options-copyright {
+  text-align: center;
+  font-size: 10px;
+  color: #bbb;
+  padding: 24px 0 8px;
+}

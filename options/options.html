@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- ReachAI - Copyright (c) 2026 Aruankumar Tavva. All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="options.css">
+  <title>ReachAI – Settings</title>
+</head>
+<body>
+  <div class="reach-options">
+    <div class="reach-options-header">
+      <h1 class="reach-options-title">ReachAI Settings</h1>
+      <span class="reach-options-subtitle">Advanced configuration for power users</span>
+    </div>
+
+    <!-- Custom System Prompt -->
+    <section class="reach-options-card">
+      <h2>Custom System Prompt</h2>
+      <p class="reach-options-desc">
+        Override the default AI prompt. Use <code>{tone}</code> as a placeholder for the selected tone.
+        Leave blank to use the default prompt.
+      </p>
+      <textarea id="reach-custom-prompt" rows="5" placeholder="You are an expert at writing hyper-personalized LinkedIn outreach messages…"></textarea>
+      <button id="reach-save-prompt" class="reach-options-btn-primary">Save Prompt</button>
+      <button id="reach-reset-prompt" class="reach-options-btn-secondary">Reset to Default</button>
+      <div id="reach-prompt-status" class="reach-options-status"></div>
+    </section>
+
+    <!-- Signature -->
+    <section class="reach-options-card">
+      <h2>Signature</h2>
+      <p class="reach-options-desc">
+        Text appended to every generated message (e.g. your name or title).
+      </p>
+      <input type="text" id="reach-signature" placeholder="— Jane Doe, Growth Lead">
+      <button id="reach-save-signature" class="reach-options-btn-primary">Save Signature</button>
+      <div id="reach-sig-status" class="reach-options-status"></div>
+    </section>
+
+    <!-- Blacklist -->
+    <section class="reach-options-card">
+      <h2>Domain Blacklist</h2>
+      <p class="reach-options-desc">
+        Skip sidebar injection on pages matching these domains (one per line).
+      </p>
+      <textarea id="reach-blacklist" rows="3" placeholder="example.com&#10;linkedin.com/company"></textarea>
+      <button id="reach-save-blacklist" class="reach-options-btn-primary">Save Blacklist</button>
+      <div id="reach-bl-status" class="reach-options-status"></div>
+    </section>
+
+    <!-- Export -->
+    <section class="reach-options-card">
+      <h2>Export Saved Messages</h2>
+      <p class="reach-options-desc">
+        Download all your saved messages as a CSV file.
+      </p>
+      <button id="reach-export-csv" class="reach-options-btn-primary">Export as CSV</button>
+      <div id="reach-export-status" class="reach-options-status"></div>
+    </section>
+
+    <!-- Danger Zone -->
+    <section class="reach-options-card reach-options-danger">
+      <h2>Danger Zone</h2>
+      <button id="reach-clear-data" class="reach-options-btn-danger">Clear All Saved Messages</button>
+      <button id="reach-reset-usage" class="reach-options-btn-danger">Reset Usage Counter</button>
+      <div id="reach-danger-status" class="reach-options-status"></div>
+    </section>
+  </div>
+
+  <div class="reach-options-copyright">&copy; 2026 Aruankumar Tavva. All rights reserved.</div>
+
+  <script src="options.js"></script>
+</body>
+</html>

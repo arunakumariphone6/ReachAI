@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- ReachAI - Copyright (c) 2026 Aruankumar Tavva. All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+  <title>ReachAI</title>
+</head>
+<body>
+  <div class="reach-popup">
+    <div class="reach-popup-header">
+      <span class="reach-popup-logo">ReachAI</span>
+      <span class="reach-popup-version">v1.0</span>
+    </div>
+
+    <!-- API Key -->
+    <section class="reach-popup-section">
+      <label class="reach-popup-label" for="reach-api-key">OpenAI API Key</label>
+      <div class="reach-popup-key-row">
+        <input type="password" id="reach-api-key" class="reach-popup-input" placeholder="sk-…">
+        <button id="reach-toggle-key" class="reach-popup-icon-btn" title="Show/hide key">👁</button>
+      </div>
+      <button id="reach-save-key" class="reach-popup-btn-primary">Save Key</button>
+      <div id="reach-key-status" class="reach-popup-status"></div>
+    </section>
+
+    <!-- Default Tone -->
+    <section class="reach-popup-section">
+      <label class="reach-popup-label">Default Tone</label>
+      <div class="reach-popup-tone-row">
+        <button class="reach-popup-tone" data-tone="casual">Casual</button>
+        <button class="reach-popup-tone reach-popup-tone-active" data-tone="professional">Professional</button>
+        <button class="reach-popup-tone" data-tone="witty">Witty</button>
+      </div>
+    </section>
+
+    <!-- Usage -->
+    <section class="reach-popup-section">
+      <label class="reach-popup-label">Usage This Month</label>
+      <div class="reach-popup-usage">
+        <div class="reach-popup-usage-bar">
+          <div id="reach-usage-fill" class="reach-popup-usage-fill"></div>
+        </div>
+        <span id="reach-usage-text" class="reach-popup-usage-text">0 / 20</span>
+      </div>
+      <div id="reach-plan-badge" class="reach-popup-plan">FREE</div>
+    </section>
+
+    <!-- License Key -->
+    <section class="reach-popup-section">
+      <label class="reach-popup-label" for="reach-license-key">License Key (Pro)</label>
+      <input type="text" id="reach-license-key" class="reach-popup-input" placeholder="REACH-XXXX-XXXX-XXXX">
+      <button id="reach-activate" class="reach-popup-btn-secondary">Activate Pro</button>
+      <div id="reach-license-status" class="reach-popup-status"></div>
+    </section>
+
+    <!-- Saved Messages -->
+    <section class="reach-popup-section">
+      <label class="reach-popup-label">Saved Messages</label>
+      <div id="reach-saved-list" class="reach-popup-saved-list">
+        <div class="reach-popup-empty">No saved messages yet.</div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="reach-popup-footer">
+      <a href="options/options.html" id="reach-open-options">Advanced Settings</a>
+      <a href="https://reachai.lemonsqueezy.com" target="_blank">Upgrade to Pro — $19/mo</a>
+    </div>
+    <div class="reach-popup-copyright">&copy; 2026 Aruankumar Tavva. All rights reserved.</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

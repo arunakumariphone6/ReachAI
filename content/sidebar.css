@@ -1,0 +1,519 @@
+/* ReachAI Sidebar — Copyright (c) 2026 Aruankumar Tavva. All rights reserved. */
+
+:host {
+  all: initial;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  color: #1d1d1f;
+  line-height: 1.45;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.reach-sidebar {
+  width: 280px;
+  height: 100vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-left: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 14px;
+  gap: 10px;
+  position: relative;
+}
+
+.reach-sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.reach-sidebar::-webkit-scrollbar-thumb {
+  background: #c4c4c4;
+  border-radius: 4px;
+}
+
+/* ── Toast ── */
+.reach-toast {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  z-index: 10;
+  animation: reach-toast-in 0.3s ease;
+}
+
+.reach-toast.reach-toast-success {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.reach-toast.reach-toast-info {
+  background: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+@keyframes reach-toast-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Onboarding ── */
+.reach-onboarding {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 10px;
+  text-align: center;
+  animation: reach-fade-in 0.4s ease;
+}
+
+.reach-onboarding-icon {
+  margin-bottom: 4px;
+}
+
+.reach-onboarding-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0a66c2;
+}
+
+.reach-onboarding-text {
+  font-size: 12.5px;
+  color: #555;
+  line-height: 1.55;
+}
+
+.reach-onboarding-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+}
+
+.reach-onboarding-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  color: #444;
+  line-height: 1.5;
+}
+
+.reach-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #0a66c2;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.reach-onboarding-dismiss {
+  width: 100%;
+  margin-top: 6px;
+}
+
+@keyframes reach-fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Main content ── */
+.reach-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  animation: reach-fade-in 0.3s ease;
+}
+
+/* Header */
+.reach-header {
+  flex-shrink: 0;
+}
+
+.reach-logo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reach-logo {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1d1d1f;
+  letter-spacing: -0.3px;
+}
+
+.reach-logo-ai {
+  color: #0a66c2;
+}
+
+.reach-pro-badge {
+  background: linear-gradient(135deg, #f5a623, #f7c948);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+  animation: reach-fade-in 0.3s ease;
+}
+
+.reach-close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #888;
+  line-height: 1;
+  padding: 0 4px;
+  border-radius: 4px;
+  transition: all 0.15s;
+}
+
+.reach-close-btn:hover {
+  color: #333;
+  background: #f0f0f0;
+}
+
+/* Profile Pill */
+.reach-profile-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f4f6f9;
+  border-radius: 10px;
+  padding: 10px 12px;
+  transition: background 0.2s;
+}
+
+.reach-profile-pill.reach-pill-ready {
+  background: #eef6ff;
+  border: 1px solid #d0e5f7;
+}
+
+.reach-pill-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e4e8ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.reach-pill-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reach-pill-info {
+  min-width: 0;
+}
+
+.reach-pill-name {
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reach-pill-headline {
+  font-size: 11px;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Section labels */
+.reach-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* Tone Buttons */
+.reach-tone-group {
+  display: flex;
+  gap: 6px;
+}
+
+.reach-tone-btn {
+  flex: 1;
+  padding: 6px 0;
+  border: 1.5px solid #d0d5dd;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #444;
+  transition: all 0.18s ease;
+}
+
+.reach-tone-btn:hover {
+  border-color: #0a66c2;
+  color: #0a66c2;
+  transform: translateY(-1px);
+}
+
+.reach-tone-btn:active {
+  transform: translateY(0);
+}
+
+.reach-tone-btn.reach-tone-active {
+  background: #0a66c2;
+  color: #fff;
+  border-color: #0a66c2;
+  box-shadow: 0 2px 8px rgba(10, 102, 194, 0.25);
+}
+
+.reach-tone-btn.reach-tone-locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+  position: relative;
+}
+
+.reach-tone-btn.reach-tone-locked::after {
+  content: '\1F512';
+  font-size: 9px;
+  position: absolute;
+  top: -4px;
+  right: -2px;
+}
+
+.reach-tone-btn.reach-tone-locked:hover {
+  transform: none;
+}
+
+/* Message Box */
+.reach-message-box {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 80px;
+  position: relative;
+  transition: border-color 0.2s;
+}
+
+.reach-message-box.reach-msg-ready {
+  border-color: #0a66c2;
+  background: #fafcff;
+}
+
+.reach-message-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1d1d1f;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.reach-error {
+  font-size: 12px;
+  color: #d93025;
+  padding: 6px 0;
+  line-height: 1.4;
+}
+
+.reach-char-count {
+  text-align: right;
+  font-size: 10px;
+  color: #999;
+  margin-top: -4px;
+  transition: color 0.2s;
+}
+
+.reach-char-count.reach-char-over {
+  color: #d93025;
+  font-weight: 600;
+}
+
+.reach-char-count.reach-char-good {
+  color: #16a34a;
+}
+
+/* Animated loader dots */
+.reach-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px 0;
+}
+
+.reach-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0a66c2;
+  animation: reach-bounce 1.2s infinite ease-in-out;
+}
+
+.reach-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.reach-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes reach-bounce {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Action Buttons */
+.reach-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.reach-btn-primary {
+  flex: 1;
+  padding: 8px 0;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #0a66c2;
+  color: #fff;
+  transition: all 0.18s;
+  position: relative;
+  overflow: hidden;
+}
+
+.reach-btn-primary:hover {
+  background: #004182;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.reach-btn-primary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.reach-btn-primary.reach-btn-success {
+  background: #16a34a;
+}
+
+.reach-btn-secondary {
+  flex: 1;
+  padding: 8px 0;
+  border: 1.5px solid #d0d5dd;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #444;
+  transition: all 0.18s;
+}
+
+.reach-btn-secondary:hover {
+  border-color: #0a66c2;
+  color: #0a66c2;
+  transform: translateY(-1px);
+}
+
+.reach-btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* Manual Input */
+.reach-manual-input {
+  animation: reach-fade-in 0.3s ease;
+}
+
+.reach-manual-textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: inherit;
+  resize: vertical;
+  margin-top: 4px;
+  margin-bottom: 6px;
+  transition: border-color 0.15s;
+}
+
+.reach-manual-textarea:focus {
+  outline: none;
+  border-color: #0a66c2;
+  box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.15);
+}
+
+/* Footer */
+.reach-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reach-footer-usage {
+  font-size: 10px;
+  color: #999;
+}
+
+.reach-upgrade-link {
+  font-size: 11px;
+  color: #0a66c2;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+
+.reach-upgrade-link:hover {
+  text-decoration: underline;
+  color: #004182;
+}
+
+/* Copyright */
+.reach-copyright {
+  text-align: center;
+  font-size: 9px;
+  color: #bbb;
+  padding-top: 4px;
+}

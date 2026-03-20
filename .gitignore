@@ -1,0 +1,18 @@
+# IDE & system
+.cursor/
+.vscode/
+*.log
+Thumbs.db
+.DS_Store
+
+# Build artifacts
+node_modules/
+*.zip
+*.crx
+
+# Agent files (internal)
+agent-transcripts/
+terminals/
+mcps/
+assets/
+550

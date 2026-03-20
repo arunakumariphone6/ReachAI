@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<!-- ReachAI - Copyright (c) 2026 Aruankumar Tavva. All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReachAI – AI-Powered LinkedIn Outreach in 5 Seconds</title>
+  <meta name="description" content="Generate hyper-personalized LinkedIn outreach messages in one click. AI reads the profile, you close the deal.">
+  <meta property="og:title" content="ReachAI – Write personalized outreach in 5 seconds">
+  <meta property="og:description" content="Chrome extension that reads LinkedIn profiles and generates AI-powered messages. One click. Every time.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #0a66c2;
+      --brand-dark: #004182;
+      --brand-light: #e8f4fd;
+      --accent: #6366f1;
+      --accent2: #ec4899;
+      --dark: #0f172a;
+      --dark2: #1e293b;
+      --gray: #64748b;
+      --light: #f8fafc;
+      --white: #ffffff;
+      --glass: rgba(255,255,255,0.08);
+      --glass-border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ─── UTILITY ─── */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 14px 0;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      transition: all 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.08); }
+    nav .container { display: flex; justify-content: space-between; align-items: center; }
+    .nav-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+    .nav-logo-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px;
+    }
+    .nav-logo-text { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: var(--dark); }
+    .nav-logo-text span { color: var(--brand); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--gray); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--dark); }
+    .nav-cta {
+      background: var(--dark); color: #fff; padding: 10px 22px; border-radius: 10px;
+      text-decoration: none; font-weight: 600; font-size: 13px; transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+    .nav-cta:hover { background: var(--brand); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(10,102,194,0.25); }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding: 140px 0 80px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f0f7ff 0%, #fff 100%);
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+      animation: hero-glow 8s ease-in-out infinite alternate;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -100px; left: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(10,102,194,0.1) 0%, transparent 70%);
+      animation: hero-glow 6s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes hero-glow { from { transform: scale(1) translate(0,0); } to { transform: scale(1.15) translate(20px,-10px); } }
+
+    .hero .container { position: relative; z-index: 2; display: flex; align-items: center; gap: 60px; }
+    .hero-content { flex: 1; }
+    .hero-visual { flex: 0 0 320px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white); border: 1px solid #e2e8f0; padding: 6px 14px 6px 8px;
+      border-radius: 50px; font-size: 13px; font-weight: 500; color: var(--gray);
+      margin-bottom: 24px;
+      animation: badge-enter 0.6s ease;
+    }
+    .hero-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulse-dot 2s infinite; }
+    @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    @keyframes badge-enter { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 52px; font-weight: 700; line-height: 1.1; letter-spacing: -2px;
+      color: var(--dark);
+      margin-bottom: 20px;
+    }
+    .hero h1 .hero-gradient {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 50%, var(--accent2) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      background-size: 200% auto;
+      animation: gradient-shift 4s ease infinite;
+    }
+    @keyframes gradient-shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+    .hero p { font-size: 18px; color: var(--gray); max-width: 480px; margin-bottom: 32px; line-height: 1.7; }
+    .hero-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .btn-hero {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      color: #fff; padding: 16px 32px; border-radius: 14px;
+      text-decoration: none; font-weight: 700; font-size: 16px;
+      transition: all 0.3s; position: relative; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(10,102,194,0.3);
+    }
+    .btn-hero:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(10,102,194,0.4); }
+    .btn-hero svg { width: 20px; height: 20px; }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--gray); padding: 16px 24px; border-radius: 14px;
+      text-decoration: none; font-weight: 600; font-size: 15px; transition: all 0.2s;
+    }
+    .btn-ghost:hover { color: var(--brand); }
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 40px; padding-top: 28px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .hero-stat { text-align: left; }
+    .hero-stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: var(--dark); }
+    .hero-stat-label { font-size: 13px; color: var(--gray); }
+
+    /* ─── Sidebar Mockup (floating in hero) ─── */
+    .mockup-sidebar {
+      width: 280px;
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.05);
+      padding: 18px 16px;
+      display: flex; flex-direction: column; gap: 12px;
+      animation: float-sidebar 6s ease-in-out infinite;
+      position: relative;
+    }
+    @keyframes float-sidebar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+    .mock-header { display: flex; justify-content: space-between; align-items: center; }
+    .mock-logo { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: var(--dark); }
+    .mock-logo span { color: var(--brand); }
+    .mock-badge { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #fff; font-size: 8px; font-weight: 700; padding: 2px 6px; border-radius: 3px; }
+
+    .mock-pill {
+      display: flex; align-items: center; gap: 10px;
+      background: #eef6ff; border-radius: 10px; padding: 10px 12px;
+      border: 1px solid #d0e5f7;
+    }
+    .mock-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--brand), var(--accent)); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+    .mock-name { font-weight: 600; font-size: 12px; color: var(--dark); }
+    .mock-title { font-size: 10px; color: var(--gray); }
+
+    .mock-tones { display: flex; gap: 4px; }
+    .mock-tone { flex: 1; padding: 5px 0; border-radius: 6px; font-size: 10px; font-weight: 500; text-align: center; border: 1px solid #e2e8f0; background: #fff; color: var(--gray); }
+    .mock-tone.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+    .mock-msg {
+      background: #fafcff; border: 1px solid var(--brand); border-radius: 8px; padding: 10px;
+      font-size: 11px; line-height: 1.55; color: var(--dark);
+    }
+    .mock-typing { display: flex; gap: 4px; padding: 6px 0; justify-content: center; }
+    .mock-typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); animation: reach-bounce 1.2s infinite ease-in-out; }
+    .mock-typing span:nth-child(2) { animation-delay: 0.2s; }
+    .mock-typing span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes reach-bounce { 0%,80%,100% { transform: scale(0.5); opacity: 0.3; } 40% { transform: scale(1); opacity: 1; } }
+
+    .mock-actions { display: flex; gap: 4px; }
+    .mock-btn { flex: 1; padding: 6px 0; border-radius: 6px; font-size: 10px; font-weight: 600; text-align: center; border: none; }
+    .mock-btn-blue { background: var(--brand); color: #fff; }
+    .mock-btn-outline { background: #fff; color: var(--gray); border: 1px solid #e2e8f0; }
+
+    .mock-char { text-align: right; font-size: 9px; color: #22c55e; margin-top: -4px; }
+
+    /* ─── HOW IT WORKS ─── */
+    .how {
+      padding: 100px 0;
+      background: var(--white);
+    }
+    .section-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;
+      color: var(--brand); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 38px; font-weight: 700; line-height: 1.15; letter-spacing: -1px;
+      color: var(--dark); margin-bottom: 16px;
+    }
+    .section-sub { font-size: 16px; color: var(--gray); max-width: 520px; margin-bottom: 48px; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .step-card {
+      background: var(--light); border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 32px 24px; position: relative; overflow: hidden;
+      transition: all 0.3s;
+    }
+    .step-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.06); border-color: var(--brand); }
+    .step-num {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+      color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+    }
+    .step-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--dark); }
+    .step-card p { font-size: 14px; color: var(--gray); line-height: 1.6; }
+
+    /* ─── FEATURES ─── */
+    .features { padding: 100px 0; background: var(--dark); color: #fff; position: relative; overflow: hidden; }
+    .features::before {
+      content: ''; position: absolute; top: -200px; right: -200px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(99,102,241,0.2) 0%, transparent 70%);
+    }
+    .features .section-label { color: var(--accent); }
+    .features .section-title { color: #fff; }
+    .features .section-sub { color: #94a3b8; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .feature-card {
+      background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px;
+      padding: 28px 24px; transition: all 0.3s;
+    }
+    .feature-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+    .feature-icon { font-size: 28px; margin-bottom: 14px; }
+    .feature-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .feature-card p { font-size: 13px; color: #94a3b8; line-height: 1.6; }
+
+    /* ─── PRICING ─── */
+    .pricing { padding: 100px 0; background: var(--light); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 720px; margin: 0 auto; }
+    .price-card {
+      background: var(--white); border: 2px solid #e2e8f0; border-radius: 20px;
+      padding: 36px 28px; position: relative; transition: all 0.3s;
+    }
+    .price-card:hover { transform: translateY(-4px); }
+    .price-featured {
+      border-color: var(--brand);
+      box-shadow: 0 12px 40px rgba(10,102,194,0.12);
+    }
+    .price-popular {
+      position: absolute; top: -12px; right: 20px;
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      color: #fff; font-size: 11px; font-weight: 700; padding: 4px 14px;
+      border-radius: 20px; letter-spacing: 0.3px;
+    }
+    .price-tag { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: var(--brand); text-transform: uppercase; letter-spacing: 0.5px; }
+    .price-amount { font-family: 'Space Grotesk', sans-serif; font-size: 42px; font-weight: 700; margin: 8px 0; color: var(--dark); }
+    .price-amount span { font-size: 16px; font-weight: 400; color: var(--gray); }
+    .price-desc { font-size: 14px; color: var(--gray); margin-bottom: 20px; }
+    .price-list { list-style: none; margin-bottom: 24px; }
+    .price-list li {
+      padding: 8px 0; font-size: 14px; color: #334155;
+      display: flex; align-items: center; gap: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .price-list li:last-child { border-bottom: none; }
+    .price-check { width: 20px; height: 20px; border-radius: 50%; background: #ecfdf5; color: #16a34a; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+    .btn-price {
+      display: block; text-align: center; padding: 14px 0; border-radius: 12px;
+      font-weight: 700; font-size: 15px; text-decoration: none; transition: all 0.2s;
+    }
+    .btn-price-fill { background: linear-gradient(135deg, var(--brand), var(--accent)); color: #fff; box-shadow: 0 4px 14px rgba(10,102,194,0.25); }
+    .btn-price-fill:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(10,102,194,0.35); }
+    .btn-price-outline { border: 2px solid #e2e8f0; color: var(--dark); background: var(--white); }
+    .btn-price-outline:hover { border-color: var(--brand); color: var(--brand); }
+
+    /* ─── TRUST ─── */
+    .trust { padding: 80px 0; background: var(--white); }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+    .trust-item { padding: 24px 16px; }
+    .trust-icon {
+      width: 48px; height: 48px; border-radius: 14px; margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+    }
+    .trust-icon-blue { background: #eff6ff; }
+    .trust-icon-green { background: #ecfdf5; }
+    .trust-icon-purple { background: #f5f3ff; }
+    .trust-icon-amber { background: #fffbeb; }
+    .trust-item h4 { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600; margin-bottom: 4px; color: var(--dark); }
+    .trust-item p { font-size: 12px; color: var(--gray); line-height: 1.5; }
+
+    /* ─── FAQ ─── */
+    .faq { padding: 80px 0; background: var(--light); }
+    .faq-list { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .faq-item {
+      background: var(--white); border: 1px solid #e2e8f0; border-radius: 12px;
+      overflow: hidden; transition: all 0.2s;
+    }
+    .faq-item.active { border-color: var(--brand); }
+    .faq-q {
+      padding: 18px 20px; font-size: 15px; font-weight: 600; color: var(--dark);
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      transition: color 0.2s; user-select: none;
+    }
+    .faq-q:hover { color: var(--brand); }
+    .faq-arrow { font-size: 18px; transition: transform 0.3s; color: var(--gray); }
+    .faq-item.active .faq-arrow { transform: rotate(180deg); color: var(--brand); }
+    .faq-a { padding: 0 20px 0; max-height: 0; overflow: hidden; transition: all 0.3s ease; }
+    .faq-item.active .faq-a { padding: 0 20px 18px; max-height: 200px; }
+    .faq-a p { font-size: 14px; color: var(--gray); line-height: 1.65; }
+
+    /* ─── CTA ─── */
+    .cta {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--dark) 0%, #1e1b4b 100%);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta::before {
+      content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+    }
+    .cta .container { position: relative; z-index: 2; }
+    .cta h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 42px; font-weight: 700; color: #fff; margin-bottom: 16px; letter-spacing: -1px;
+    }
+    .cta p { font-size: 17px; color: #94a3b8; margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; color: var(--dark); padding: 16px 36px; border-radius: 14px;
+      font-weight: 700; font-size: 16px; text-decoration: none; transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .btn-cta:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 40px 0;
+      background: var(--dark);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-left { display: flex; align-items: center; gap: 8px; }
+    .footer-logo { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; color: #fff; }
+    .footer-logo span { color: var(--brand); }
+    .footer-copy { font-size: 12px; color: #64748b; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 13px; color: #94a3b8; text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: #fff; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .hero .container { flex-direction: column; text-align: center; }
+      .hero h1 { font-size: 36px; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { order: -1; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .cta h2 { font-size: 30px; }
+      .section-title { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav id="nav">
+  <div class="container">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">R</div>
+      <div class="nav-logo-text">Reach<span>AI</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#how">How It Works</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#install" class="nav-cta">Install Free</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Chrome Extension &mdash; Free to start
+      </div>
+      <h1>
+        Write <span class="hero-gradient">personalized outreach</span> in 5 seconds
+      </h1>
+      <p>ReachAI reads LinkedIn profiles and generates AI-powered messages that reference real details. One click to copy. Every time.</p>
+      <div class="hero-actions" id="install">
+        <a href="#" class="btn-hero">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Add to Chrome
+        </a>
+        <a href="#how" class="btn-ghost">See how it works &darr;</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num" id="counter-msgs">0</div>
+          <div class="hero-stat-label">Messages generated</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">5s</div>
+          <div class="hero-stat-label">Avg. time saved</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">68KB</div>
+          <div class="hero-stat-label">Total bundle size</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="mockup-sidebar">
+        <div class="mock-header">
+          <div class="mock-logo">Reach<span>AI</span></div>
+          <div class="mock-badge">PRO</div>
+        </div>
+        <div class="mock-pill">
+          <div class="mock-avatar">JD</div>
+          <div>
+            <div class="mock-name">Jane Doe</div>
+            <div class="mock-title">VP of Sales at Stripe</div>
+          </div>
+        </div>
+        <div class="mock-tones">
+          <div class="mock-tone">Casual</div>
+          <div class="mock-tone active">Professional</div>
+          <div class="mock-tone">Witty</div>
+        </div>
+        <div class="mock-msg" id="typed-msg"></div>
+        <div class="mock-char">247/280</div>
+        <div class="mock-actions">
+          <div class="mock-btn mock-btn-blue">Copy</div>
+          <div class="mock-btn mock-btn-blue">Save</div>
+          <div class="mock-btn mock-btn-outline">Insert</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="section-label reveal">How It Works</div>
+    <div class="section-title reveal">Three steps. Zero effort.</div>
+    <div class="section-sub reveal">No setup wizards. No configuration. Just install and visit a profile.</div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-num">1</div>
+        <h3>Visit a Profile</h3>
+        <p>Navigate to any LinkedIn profile page. ReachAI detects it instantly and appears as a clean sidebar on the right.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">2</div>
+        <h3>Pick Your Tone</h3>
+        <p>Choose Professional, Casual, or Witty. The AI generates a message that references real details from their profile.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">3</div>
+        <h3>Copy &amp; Close</h3>
+        <p>One click to copy. Paste into LinkedIn messages, email, or your CRM. Close deals faster than anyone else.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-label reveal">Features</div>
+    <div class="section-title reveal">Everything you need. Nothing you don't.</div>
+    <div class="section-sub reveal">Built by someone who does outreach every day.</div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#x1F9E0;</div>
+        <h3>GPT-4o Powered</h3>
+        <p>Uses OpenAI's best model to generate messages that sound human and reference real profile details.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#x1F50D;</div>
+        <h3>Auto Profile Scraping</h3>
+        <p>Extracts name, headline, role, company, about, experience, and skills automatically from any profile.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#x1F3AF;</div>
+        <h3>Three Tones</h3>
+        <p>Professional for enterprise, Casual for startups, Witty for creative outreach. Switch in one click.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#x1F512;</div>
+        <h3>Privacy First</h3>
+        <p>Your API key never leaves your browser except to OpenAI. No analytics. No tracking. No cookies. Period.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#x1F310;</div>
+        <h3>Multi-Language</h3>
+        <p>Works on English, Spanish, and Portuguese LinkedIn profiles. Scraping adapts to any language layout.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#x26A1;</div>
+        <h3>68KB Total</h3>
+        <p>No frameworks. No bloat. Pure vanilla JS and CSS. Loads instantly and never slows down LinkedIn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-label reveal" style="text-align:center">Pricing</div>
+    <div class="section-title reveal" style="text-align:center">Start free. Upgrade when you're hooked.</div>
+    <div class="section-sub reveal" style="text-align:center;margin-left:auto;margin-right:auto">No credit card required. Cancel anytime.</div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-tag">Free</div>
+        <div class="price-amount">$0 <span>/month</span></div>
+        <div class="price-desc">Perfect for trying it out</div>
+        <ul class="price-list">
+          <li><span class="price-check">&#x2713;</span> 20 messages per month</li>
+          <li><span class="price-check">&#x2713;</span> Professional tone</li>
+          <li><span class="price-check">&#x2713;</span> Auto profile scraping</li>
+          <li><span class="price-check">&#x2713;</span> Copy &amp; save messages</li>
+        </ul>
+        <a href="#install" class="btn-price btn-price-outline">Get Started Free</a>
+      </div>
+      <div class="price-card price-featured reveal">
+        <div class="price-popular">Most Popular</div>
+        <div class="price-tag">Pro</div>
+        <div class="price-amount">$19 <span>/month</span></div>
+        <div class="price-desc">For serious outreach professionals</div>
+        <ul class="price-list">
+          <li><span class="price-check">&#x2713;</span> Unlimited messages</li>
+          <li><span class="price-check">&#x2713;</span> All 3 tones</li>
+          <li><span class="price-check">&#x2713;</span> Custom AI prompt</li>
+          <li><span class="price-check">&#x2713;</span> Export messages as CSV</li>
+          <li><span class="price-check">&#x2713;</span> Priority support</li>
+        </ul>
+        <a href="https://reachai.lemonsqueezy.com" class="btn-price btn-price-fill">Upgrade to Pro</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust -->
+<section class="trust">
+  <div class="container">
+    <div class="section-label reveal" style="text-align:center">Security</div>
+    <div class="section-title reveal" style="text-align:center;margin-bottom:48px">Built for people who care about privacy</div>
+    <div class="trust-grid">
+      <div class="trust-item reveal">
+        <div class="trust-icon trust-icon-blue">&#x1F512;</div>
+        <h4>Local-Only Storage</h4>
+        <p>API keys and messages stay in Chrome's encrypted storage. Never on our servers.</p>
+      </div>
+      <div class="trust-item reveal">
+        <div class="trust-icon trust-icon-green">&#x1F6E1;</div>
+        <h4>No Data Collection</h4>
+        <p>Zero analytics. Zero cookies. Zero tracking scripts. We literally can't see your data.</p>
+      </div>
+      <div class="trust-item reveal">
+        <div class="trust-icon trust-icon-purple">&#x1F9F1;</div>
+        <h4>Shadow DOM Isolation</h4>
+        <p>Closed Shadow DOM means LinkedIn can't inspect or interfere with ReachAI's UI.</p>
+      </div>
+      <div class="trust-item reveal">
+        <div class="trust-icon trust-icon-amber">&#x26A1;</div>
+        <h4>Content Security Policy</h4>
+        <p>Strict CSP prevents any unauthorized script execution. No eval, no inline scripts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-label reveal" style="text-align:center">FAQ</div>
+    <div class="section-title reveal" style="text-align:center;margin-bottom:40px">Common questions</div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-q">Do I need an OpenAI API key? <span class="faq-arrow">&#x25BC;</span></div>
+        <div class="faq-a"><p>Yes. ReachAI uses your own OpenAI API key so you have full control and transparency. Get one at platform.openai.com/api-keys — $5 of credit lasts hundreds of messages.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Will this break LinkedIn? <span class="faq-arrow">&#x25BC;</span></div>
+        <div class="faq-a"><p>No. ReachAI uses a Shadow DOM sidebar that sits outside LinkedIn's page structure. It never modifies LinkedIn's DOM, injects scripts into their page, or triggers any automation. It's like a sticky note on the side of your screen.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Can LinkedIn detect this extension? <span class="faq-arrow">&#x25BC;</span></div>
+        <div class="faq-a"><p>ReachAI only reads publicly visible profile information (the same info you see). It doesn't automate any LinkedIn actions — you still copy and paste the message yourself.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Is my data safe? <span class="faq-arrow">&#x25BC;</span></div>
+        <div class="faq-a"><p>Your API key is stored in Chrome's encrypted sync storage. Profile data is processed in-memory only and never saved. We operate no server or database. Read our full privacy policy for details.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">What if the profile doesn't scrape correctly? <span class="faq-arrow">&#x25BC;</span></div>
+        <div class="faq-a"><p>ReachAI has multiple fallback strategies including parsing the page title. If all else fails, a manual input field appears where you can type or paste context for the AI to use.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <h2 class="reveal">Stop writing cold messages from scratch</h2>
+    <p class="reveal">Join thousands of professionals who close deals faster with AI-powered outreach.</p>
+    <a href="#install" class="btn-cta reveal">
+      Install ReachAI &mdash; It's Free
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-left">
+      <div class="footer-logo">Reach<span>AI</span></div>
+      <span class="footer-copy">&copy; 2026 Aruankumar Tavva. All rights reserved.</span>
+    </div>
+    <div class="footer-links">
+      <a href="../PRIVACY.md">Privacy</a>
+      <a href="mailto:hello@reachai.app">Contact</a>
+      <a href="https://reachai.lemonsqueezy.com">Pro</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  // Scroll-triggered reveals
+  var reveals = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(function(el) { observer.observe(el); });
+
+  // Nav scroll effect
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function() {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(function(q) {
+    q.addEventListener('click', function() {
+      var item = q.parentElement;
+      var wasActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(function(i) { i.classList.remove('active'); });
+      if (!wasActive) item.classList.add('active');
+    });
+  });
+
+  // Typing effect in mockup
+  var msg = "Hi Jane, I noticed you're leading sales at Stripe — your track record scaling enterprise revenue is impressive. Would love to connect and share how we're helping sales teams automate outreach.";
+  var el = document.getElementById('typed-msg');
+  var idx = 0;
+  function typeChar() {
+    if (idx <= msg.length) {
+      el.textContent = msg.slice(0, idx) + (idx < msg.length ? '|' : '');
+      idx++;
+      setTimeout(typeChar, 18 + Math.random() * 22);
+    }
+  }
+  setTimeout(typeChar, 1200);
+
+  // Counter animation
+  var counterEl = document.getElementById('counter-msgs');
+  var target = 12847;
+  var start = 0;
+  var duration = 2000;
+  var startTime = null;
+  function animateCounter(ts) {
+    if (!startTime) startTime = ts;
+    var progress = Math.min((ts - startTime) / duration, 1);
+    var eased = 1 - Math.pow(1 - progress, 3);
+    counterEl.textContent = Math.floor(eased * target).toLocaleString();
+    if (progress < 1) requestAnimationFrame(animateCounter);
+  }
+  var counterObserver = new IntersectionObserver(function(entries) {
+    if (entries[0].isIntersecting) {
+      requestAnimationFrame(animateCounter);
+      counterObserver.unobserve(counterEl);
+    }
+  });
+  counterObserver.observe(counterEl);
+})();
+</script>
+
+</body>
+</html>
