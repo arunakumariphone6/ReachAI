@@ -1,13 +1,11 @@
 {
   "manifest_version": 3,
   "name": "ReachAI – LinkedIn Outreach Assistant",
-  "version": "1.0.0",
+  "version": "1.0.4",
   "description": "AI-powered personalized LinkedIn outreach messages. Scrapes profiles and generates hyper-personalized messages in one click.",
   "author": "Aruankumar Tavva",
   "permissions": [
-    "activeTab",
-    "storage",
-    "scripting"
+    "storage"
   ],
   "host_permissions": [
     "https://www.linkedin.com/*",
